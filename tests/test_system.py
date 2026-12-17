@@ -91,3 +91,9 @@ def test_replies_off_by_default(c, monkeypatch):
 
 def test_report_never_invents(c): assert "not available" in analytics.report(c, 7, "Weekly").read_text()
 def test_learning_waits_for_data(c): assert "No conclusions" in analytics.learn(c)
+
+def test_video_url_uses_video_host(monkeypatch):
+    monkeypatch.setenv("GITHUB_SHA", "abc")
+    base = "https://raw.githubusercontent.com/me/repo/main/media"
+    assert publisher.media_url(base, "d/reel.mp4") == "https://cdn.jsdelivr.net/gh/me/repo@abc/media/d/reel.mp4"
+    assert publisher.media_url(base, "d/cover.jpg") == base + "/d/cover.jpg"

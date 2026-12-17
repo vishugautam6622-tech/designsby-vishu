@@ -1,5 +1,5 @@
 """Publishes at most one due, validated post. Never retries a publish whose outcome is unknown."""
-import json, urllib.request
+import json, os, re, urllib.request
 from datetime import datetime, time, timedelta
 from . import config, db, validate, windsor
 
@@ -10,10 +10,17 @@ def due(c, now):
         if at <= now <= at + timedelta(hours=config.LATE_WINDOW_HOURS): return row
     return None
 
+def media_url(base, path):
+    # raw.githubusercontent.com serves MP4 as application/octet-stream, so videos go through jsDelivr
+    gh = re.fullmatch(r"https://raw\.githubusercontent\.com/([^/]+/[^/]+)/main/(.+)", base)
+    if gh and path.lower().endswith(".mp4"):
+        return f"https://cdn.jsdelivr.net/gh/{gh[1]}@{os.getenv('GITHUB_SHA') or 'main'}/{gh[2]}/{path}"
+    return f"{base}/{path}"
+
 def request_for(row):
     base = config.media_base_url()
     if not base.startswith("https://"): raise ValueError("MEDIA_BASE_URL must be a public https URL")
-    urls = [f"{base}/{m}" for m in json.loads(row["media"])]
+    urls = [media_url(base, m) for m in json.loads(row["media"])]
     cap = row["caption"]
     if row["kind"] == "image": return "create_image_post", {"image_url": urls[0], "caption": cap}, urls
     if row["kind"] == "carousel": return "create_carousel_post", {"image_urls": urls, "caption": cap}, urls
@@ -23,7 +30,8 @@ def reachable(url):
     for i in range(config.MAX_RETRIES):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=20) as r:
-                if r.status == 200: return True
+                video_ok = not url.lower().endswith(".mp4") or r.headers.get_content_type() == "video/mp4"
+                if r.status == 200 and video_ok: return True
         except Exception: pass
     return False
 
