@@ -23,7 +23,18 @@ async def _call(tool, args):
             try: return json.loads(text)
             except ValueError: return text
 
-def call(tool, args): return asyncio.run(_call(tool, args))
+def _leaves(e):
+    if isinstance(e, BaseExceptionGroup):
+        return [x for sub in e.exceptions for x in _leaves(sub)]
+    return [e]
+
+def call(tool, args):
+    try: return asyncio.run(_call(tool, args))
+    except BaseExceptionGroup as eg:
+        msg = "; ".join(f"{type(x).__name__}: {x}" for x in _leaves(eg))
+        key = config.api_key()
+        if key: msg = msg.replace(key, "***")
+        raise WindsorError(f"{tool}: {msg[:600]}") from None
 
 def read(fields, preset="last_28d"):
     args = {"connector": "instagram", "accounts": [config.ACCOUNT_ID], "fields": fields}

@@ -10,7 +10,7 @@ ACCOUNT_ID = "17841454613368191"
 USERNAME = "designsby.vishu"
 
 # Secrets and switches come from the environment only, never the database.
-def api_key():        return os.getenv("WINDSOR_API_KEY", "")
+def api_key():        return os.getenv("WINDSOR_API_KEY", "").strip()
 def media_base_url(): return os.getenv("MEDIA_BASE_URL", "").rstrip("/")
 def live():           return os.getenv("DBV_LIVE", "false").lower() == "true"
 
