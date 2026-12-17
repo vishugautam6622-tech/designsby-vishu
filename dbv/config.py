@@ -1,4 +1,4 @@
-import os
+import os, re
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -10,7 +10,11 @@ ACCOUNT_ID = "17841454613368191"
 USERNAME = "designsby.vishu"
 
 # Secrets and switches come from the environment only, never the database.
-def api_key():        return os.getenv("WINDSOR_API_KEY", "").strip()
+def api_key():
+    # Accepts the bare key, or a Windsor URL that carries it as ?api_key=...
+    v = os.getenv("WINDSOR_API_KEY", "").strip()
+    m = re.search(r"api_key=([^&\s\"']+)", v)
+    return m.group(1) if m else v
 def media_base_url(): return os.getenv("MEDIA_BASE_URL", "").rstrip("/")
 def live():           return os.getenv("DBV_LIVE", "false").lower() == "true"
 

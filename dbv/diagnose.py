@@ -1,7 +1,7 @@
 """Temporary: says why the key is rejected. Logs only status codes and yes/no facts, never the key."""
 import os, urllib.request, urllib.parse, urllib.error
-from . import db
-raw = os.getenv("WINDSOR_API_KEY", ""); k = raw.strip()
+from . import db, config
+k = config.api_key()
 def status(req):
     try:
         with urllib.request.urlopen(req, timeout=30) as r: return str(r.status)

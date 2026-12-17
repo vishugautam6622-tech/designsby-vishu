@@ -97,3 +97,8 @@ def test_video_url_uses_video_host(monkeypatch):
     base = "https://raw.githubusercontent.com/me/repo/main/media"
     assert publisher.media_url(base, "d/reel.mp4") == "https://cdn.jsdelivr.net/gh/me/repo@abc/media/d/reel.mp4"
     assert publisher.media_url(base, "d/cover.jpg") == base + "/d/cover.jpg"
+
+@pytest.mark.parametrize("value", ["abc123", " abc123 ", "https://connectors.windsor.ai/all?api_key=abc123&fields=date"])
+def test_key_from_secret(monkeypatch, value):
+    monkeypatch.setenv("WINDSOR_API_KEY", value)
+    assert config.api_key() == "abc123"
