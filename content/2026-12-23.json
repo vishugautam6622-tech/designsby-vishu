@@ -1,0 +1,20 @@
+{
+ "kind": "image",
+ "topic": "Placeholder text used as a label",
+ "hashtags": [
+  "#uiux",
+  "#uxdesign",
+  "#productdesign",
+  "#figma",
+  "#designtips"
+ ],
+ "caption": "Placeholders disappear the moment someone starts typing, and the question disappears with them. Keep the label visible.\n\nSeen this in a live product? Tell me where.",
+ "slides": [
+  {
+   "kicker": "UX mistake",
+   "title": "A placeholder is not a label",
+   "body": "Once you type, it's gone. Put the label above the field and use the placeholder for an example only.",
+   "foot": "Save this"
+  }
+ ]
+}

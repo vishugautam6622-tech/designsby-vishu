@@ -1,0 +1,51 @@
+{
+ "kind": "carousel",
+ "topic": "Civic Connect: why people don't report a pothole",
+ "hashtags": [
+  "#uiux",
+  "#uxdesign",
+  "#productdesign",
+  "#figma",
+  "#designtips"
+ ],
+ "caption": "From Civic Connect, a concept project of mine: what gets in the way between seeing a civic problem and reporting it.\n\nHave you ever given up on reporting something?",
+ "slides": [
+  {
+   "kicker": "Case study · Civic Connect",
+   "title": "You saw the pothole. Why didn't you report it?",
+   "dark": true,
+   "foot": "Swipe"
+  },
+  {
+   "kicker": "The problem",
+   "title": "Reporting is harder than noticing",
+   "body": "People often don't know where to report, and the existing process is hard to navigate or follow up on."
+  },
+  {
+   "kicker": "Friction 1",
+   "title": "Who do I even tell?",
+   "body": "Water board, municipal corporation, electricity board. The user shouldn't need to know the org chart."
+  },
+  {
+   "kicker": "Friction 2",
+   "title": "Did anyone see it?",
+   "body": "Without acknowledgement or status updates, a submitted complaint feels identical to an ignored one."
+  },
+  {
+   "kicker": "Design response",
+   "title": "Make the status the product",
+   "body": "Submitted → Under review → Assigned → In progress → Resolved."
+  },
+  {
+   "kicker": "Takeaway",
+   "title": "Design what happens after Submit",
+   "body": "The form is the short part of the journey. The waiting is the long part."
+  },
+  {
+   "kicker": "Your turn",
+   "title": "What would make you report?",
+   "body": "Tell me in the comments.",
+   "dark": true
+  }
+ ]
+}

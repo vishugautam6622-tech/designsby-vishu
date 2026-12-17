@@ -1,0 +1,21 @@
+{
+ "kind": "image",
+ "topic": "One accent colour is enough",
+ "hashtags": [
+  "#uiux",
+  "#uxdesign",
+  "#productdesign",
+  "#figma",
+  "#designtips"
+ ],
+ "caption": "Try it on your current project: neutrals for structure, one colour for the thing you want tapped.\n\nWhat's your go-to accent?",
+ "slides": [
+  {
+   "kicker": "UI inspiration",
+   "title": "One accent colour is enough",
+   "body": "If five things are purple, none of them is the primary action.",
+   "dark": true,
+   "foot": "Try it today"
+  }
+ ]
+}

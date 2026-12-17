@@ -1,0 +1,58 @@
+{
+ "UX educational carousel": [
+  "Empty states that tell users what to do next",
+  "Recognition over recall",
+  "How to write an error message",
+  "Progressive disclosure",
+  "Visual hierarchy in one screen",
+  "Designing forms people finish"
+ ],
+ "Figma tips": [
+  "Auto layout: hug vs fill vs fixed",
+  "Naming layers so handoff is easy",
+  "Variables for spacing",
+  "Component properties instead of duplicate variants",
+  "Constraints explained",
+  "Keyboard shortcuts worth memorising"
+ ],
+ "UX mistakes": [
+  "Placeholder text used as a label",
+  "Disabled buttons with no explanation",
+  "Confirm dialogs for everything",
+  "Low contrast body text",
+  "Asking for signup before showing value",
+  "Icon-only navigation"
+ ],
+ "UI inspiration": [
+  "One accent colour is enough",
+  "An 8pt spacing system",
+  "Card design with fewer borders",
+  "Type scale with three sizes",
+  "Designing a calm dashboard",
+  "Better list rows"
+ ],
+ "Case study": [
+  "Civic Connect: why people don't report a pothole",
+  "MediTrack: designing for a missed dose",
+  "BookMyIntern: three ways to structure the same app",
+  "SpendWise: mapping a month of spending",
+  "Civic Connect: designing the status timeline",
+  "MediTrack: including the caregiver"
+ ],
+ "Reel": [
+  "3 checks before you hand off a Figma file",
+  "The squint test",
+  "Fix a form in 30 seconds",
+  "One-minute contrast check",
+  "Before you add another button",
+  "5-second test for a landing page"
+ ],
+ "Personal design journey": [
+  "Why I started learning UI/UX",
+  "The first screen I was proud of",
+  "What a certification is teaching me",
+  "A design habit I changed",
+  "My desk and tools",
+  "What I want to get better at next year"
+ ]
+}

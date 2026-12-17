@@ -1,0 +1,45 @@
+{
+ "kind": "reel",
+ "topic": "3 checks before you hand off a Figma file",
+ "hashtags": [
+  "#uiux",
+  "#uxdesign",
+  "#productdesign",
+  "#figma",
+  "#designtips"
+ ],
+ "caption": "Three checks, two minutes, far fewer “which frame is final?” messages.\n\nSave it for your next handoff.",
+ "slides": [
+  {
+   "kicker": "Before handoff",
+   "title": "3 checks for your Figma file",
+   "dark": true,
+   "seconds": 4
+  },
+  {
+   "kicker": "Check 01",
+   "title": "Name your layers",
+   "body": "“Frame 4827” means nothing to a developer.",
+   "seconds": 5
+  },
+  {
+   "kicker": "Check 02",
+   "title": "Resize it",
+   "body": "Drag the frame narrower. If it breaks, fix the auto layout first.",
+   "seconds": 5
+  },
+  {
+   "kicker": "Check 03",
+   "title": "Design the unhappy states",
+   "body": "Empty, loading, error. If you don't design them, someone else will guess.",
+   "seconds": 6
+  },
+  {
+   "kicker": "Save this",
+   "title": "Then hand it off",
+   "body": "@designsby.vishu",
+   "dark": true,
+   "seconds": 4
+  }
+ ]
+}

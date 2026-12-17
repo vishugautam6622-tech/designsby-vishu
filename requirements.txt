@@ -1,0 +1,4 @@
+mcp>=1.9,<2
+playwright>=1.45
+Pillow>=10
+pytest>=8

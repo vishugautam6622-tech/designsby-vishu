@@ -1,0 +1,52 @@
+{
+ "kind": "carousel",
+ "topic": "Empty states that tell users what to do next",
+ "hashtags": [
+  "#uiux",
+  "#uxdesign",
+  "#productdesign",
+  "#figma",
+  "#designtips"
+ ],
+ "caption": "An empty screen is still a screen you designed. Save this for the next time you hit a blank state.\n\nWhich app has the best empty state you've seen?",
+ "slides": [
+  {
+   "kicker": "UX basics",
+   "title": "Your empty state is a dead end",
+   "body": "Here's how to fix it in four lines.",
+   "dark": true,
+   "foot": "Swipe"
+  },
+  {
+   "kicker": "The problem",
+   "title": "“No data found.”",
+   "body": "It describes the database. It tells the person nothing about what to do."
+  },
+  {
+   "kicker": "The idea",
+   "title": "Answer three questions",
+   "body": "What is this place?\nWhy is it empty?\nWhat can I do now?"
+  },
+  {
+   "kicker": "Example",
+   "title": "A medication app, day one",
+   "body": "Before: “No reminders.”\n\nAfter: “Your reminders will show up here. Add your first medicine and we'll nudge you when it's time.”"
+  },
+  {
+   "kicker": "In practice",
+   "title": "Give one clear action",
+   "body": "One primary button, named after the outcome.\n“Add a medicine” beats “Get started”."
+  },
+  {
+   "kicker": "Takeaway",
+   "title": "Empty is an onboarding moment",
+   "body": "Write it like the first thing a new user will read, because often it is."
+  },
+  {
+   "kicker": "Your turn",
+   "title": "Audit one screen today",
+   "body": "Save this, and tell me what you changed in the comments.",
+   "dark": true
+  }
+ ]
+}

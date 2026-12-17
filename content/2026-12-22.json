@@ -1,0 +1,20 @@
+{
+ "kind": "image",
+ "topic": "Auto layout: hug vs fill vs fixed",
+ "hashtags": [
+  "#uiux",
+  "#uxdesign",
+  "#productdesign",
+  "#figma",
+  "#designtips"
+ ],
+ "caption": "The three resizing modes in Figma auto layout, in one card.\n\nSave it for your next messy frame.",
+ "slides": [
+  {
+   "kicker": "Figma tip",
+   "title": "Hug. Fill. Fixed.",
+   "body": "Hug: as big as its content.\nFill: as big as its parent allows.\nFixed: the size you typed.\n\nButtons hug. Inputs fill. Avatars stay fixed.",
+   "foot": "Save this"
+  }
+ ]
+}
