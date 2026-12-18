@@ -1,0 +1,20 @@
+{
+ "kind": "image",
+ "topic": "Disabled buttons with no explanation",
+ "hashtags": [
+  "#uiux",
+  "#uxdesign",
+  "#productdesign",
+  "#figma",
+  "#designtips"
+ ],
+ "caption": "A greyed-out button tells people they can't continue, but not why. Say what's missing next to it.\n\nWhere have you been stuck on a button that wouldn't work?",
+ "slides": [
+  {
+   "kicker": "UX mistake",
+   "title": "A disabled button needs a reason",
+   "body": "Grey and silent leaves people guessing. Show what's missing, like “Add a phone number to continue”, right beside it.",
+   "foot": "Save this"
+  }
+ ]
+}

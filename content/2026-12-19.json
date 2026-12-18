@@ -1,0 +1,45 @@
+{
+ "kind": "reel",
+ "topic": "The squint test",
+ "hashtags": [
+  "#uiux",
+  "#uxdesign",
+  "#productdesign",
+  "#figma",
+  "#designtips"
+ ],
+ "caption": "Squint at your screen. Whatever you can still see is what your design is really saying first.\n\nTry it on your last project and tell me what you find.",
+ "slides": [
+  {
+   "kicker": "Quick check",
+   "title": "The squint test",
+   "dark": true,
+   "seconds": 4
+  },
+  {
+   "kicker": "Step 01",
+   "title": "Open your design",
+   "body": "Any screen. Make it full size.",
+   "seconds": 5
+  },
+  {
+   "kicker": "Step 02",
+   "title": "Squint until it blurs",
+   "body": "Details fade. Only the biggest shapes stay.",
+   "seconds": 5
+  },
+  {
+   "kicker": "Step 03",
+   "title": "What's still visible?",
+   "body": "If it isn't the main action, fix your hierarchy.",
+   "seconds": 6
+  },
+  {
+   "kicker": "Try it",
+   "title": "On your last screen",
+   "body": "@designsby.vishu",
+   "dark": true,
+   "seconds": 4
+  }
+ ]
+}
