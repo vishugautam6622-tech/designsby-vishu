@@ -35,9 +35,6 @@ jobs:
       - name: Comments
         if: (success() || failure()) && (github.event.schedule == '7,37 13-18 * * *' || inputs.job == 'comments')
         run: python -m dbv comments
-      - name: Diagnose
-        if: github.event_name == 'push'
-        run: python -m dbv.diagnose
       - name: Daily
         if: github.event_name == 'push' || github.event.schedule == '17 2 * * *' || inputs.job == 'daily'
         run: python -m dbv daily
