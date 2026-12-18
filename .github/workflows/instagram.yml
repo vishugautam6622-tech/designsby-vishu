@@ -4,7 +4,7 @@ on:
     - cron: "7,37 13-18 * * *"   # publish + comments, 18:37-00:07 IST window (cron is UTC)
     - cron: "17 2 * * *"         # daily research + analytics, 07:47 IST
   push:
-    paths: [".github/run-daily"]   # touching this file re-runs the read-only daily job
+    paths: [".github/run-daily", ".github/run-now"]   # touching these files runs a job by commit
   workflow_dispatch:
     inputs:
       job:
@@ -30,7 +30,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
       - name: Publish
-        if: github.event.schedule == '7,37 13-18 * * *' || inputs.job == 'publish'
+        if: github.event_name == 'push' || github.event.schedule == '7,37 13-18 * * *' || inputs.job == 'publish'
         run: python -m dbv publish
       - name: Comments
         if: (success() || failure()) && (github.event.schedule == '7,37 13-18 * * *' || inputs.job == 'comments')
