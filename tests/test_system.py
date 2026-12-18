@@ -102,3 +102,9 @@ def test_video_url_uses_video_host(monkeypatch):
 def test_key_from_secret(monkeypatch, value):
     monkeypatch.setenv("WINDSOR_API_KEY", value)
     assert config.api_key() == "abc123"
+
+def test_owner_can_force_a_slot_now(ready, monkeypatch):
+    calls = []; live_ready(ready, monkeypatch, lambda n, p: calls.append(n))
+    monkeypatch.setenv("DBV_PUBLISH_SLOT", "2026-12-22")
+    assert publisher.run(ready, at(18, 10, 0), live=True) == "published"
+    assert calls == ["create_image_post"]

@@ -31,7 +31,9 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Publish
         if: github.event_name == 'push' || github.event.schedule == '7,37 13-18 * * *' || inputs.job == 'publish'
-        run: python -m dbv publish
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then export DBV_PUBLISH_SLOT="$(grep -E '^20[0-9-]+$' .github/run-now || true)"; fi
+          python -m dbv publish
       - name: Comments
         if: (success() || failure()) && (github.event.schedule == '7,37 13-18 * * *' || inputs.job == 'comments')
         run: python -m dbv comments

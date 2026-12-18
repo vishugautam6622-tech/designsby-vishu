@@ -4,6 +4,8 @@ from datetime import datetime, time, timedelta
 from . import config, db, validate, windsor
 
 def due(c, now):
+    forced = os.getenv("DBV_PUBLISH_SLOT", "").strip()   # owner asked for this slot to go out now
+    if forced: return c.execute("SELECT * FROM posts WHERE slot=? AND status='ready'", (forced,)).fetchone()
     hh, mm = map(int, db.get(c, "post_time").split(":"))
     for row in c.execute("SELECT * FROM posts WHERE status='ready' ORDER BY slot"):
         at = datetime.combine(datetime.fromisoformat(row["slot"]).date(), time(hh, mm), config.TZ)
@@ -54,7 +56,7 @@ def run(c, now=None, live=None):
     if not row: db.log(c, "publish", "info", "nothing due"); return "nothing_due"
     today = now.date().isoformat()
     n = c.execute("SELECT count(*) FROM posts WHERE status='published' AND substr(published_at,1,10)=?", (today,)).fetchone()[0]
-    if n >= config.MAX_POSTS_PER_DAY: return "daily_cap"
+    if n >= config.MAX_POSTS_PER_DAY and not os.getenv("DBV_PUBLISH_SLOT"): return "daily_cap"
     problems = validate.check(c, row)
     if problems:
         c.execute("UPDATE posts SET status='held', hold_reason=? WHERE id=?", ("; ".join(problems), row["id"])); c.commit()
