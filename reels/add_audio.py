@@ -12,6 +12,14 @@ LINES = [  # (start s, latest end s, text)
  (22.75, 31.2, "Mistake three. No feedback after a tap. If nothing happens, people tap again. Confirm it, and offer undo."),
  (31.5, 37.6, "Which one have you seen? Follow for more UX tips."),
 ]
+LINES_HI = [  # Hindi/Hinglish script, same scene windows
+ (0.25, 4.5,  "मेडिकेशन ऐप की तीन यूएक्स मिस्टेक्स, और उनका फिक्स।"),
+ (4.75, 13.2, "मिस्टेक नंबर एक। छोटे टैप टारगेट। छोटा बटन अंगूठे से दबाना मुश्किल है। इसे चौवालीस पिक्सल ऊँचा रखो।"),
+ (13.75, 22.2, "मिस्टेक नंबर दो। सिर्फ़ रंग पर भरोसा। अगर सिर्फ़ रंग से बताओगे, तो कई लोग समझ नहीं पाएँगे। साथ में आइकन और शब्द भी लगाओ।"),
+ (22.75, 31.2, "मिस्टेक नंबर तीन। टैप के बाद कोई जवाब नहीं। कुछ न हो, तो लोग बार-बार टैप करते हैं। कन्फर्म करो, और अनडू का ऑप्शन दो।"),
+ (31.5, 37.6, "आपने इनमें से कौन सी मिस्टेक देखी है? और यूएक्स टिप्स के लिए फॉलो करो।"),
+]
+YOUNG = 1.10   # raises pitch (and tempo) by 10%, so the voice sounds younger
 rng = np.random.default_rng(7)
 T = lambda d: np.arange(int(d * SR)) / SR
 
@@ -35,13 +43,21 @@ SFX = [(4.05, whoosh), (6.4, thud), (7.8, thud), (9.2, chime), (9.8, pop), (13.0
 def put(buf, start, x):
     i = int(start * SR); x = x[: max(0, buf.size - i)]; buf[i:i + x.size] += x
 
-def main(vin, vout, model, voices, voice="am_michael"):
-    k = Kokoro(model, voices); voice = voice if voice in k.get_voices() else "am_adam"
+def younger(x, f=YOUNG):
+    return np.interp(np.arange(0, x.size - 1, f), np.arange(x.size), x)
+
+def main(vin, vout, model, voices, voice="am_michael", style="en"):
+    k = Kokoro(model, voices); hi = style == "hi_boy"
+    voice = "hm_omega" if hi else (voice if voice in k.get_voices() else "am_adam")
+    lang, lines, base = ("hi", LINES_HI, .92) if hi else ("en-us", LINES, 1.0)
     vo = np.zeros(int(TOTAL * SR)); report = []
-    for start, end, text in LINES:
-        x, sr = k.create(text, voice=voice, speed=1.0, lang="en-us"); assert sr == SR, sr
+    for start, end, text in lines:
+        def say(sp):
+            x, sr = k.create(text, voice=voice, speed=sp, lang=lang); assert sr == SR, sr
+            return younger(x) if hi else x
+        x = say(base)
         if x.size / SR > end - start:                      # too long for its scene: speed up, never cut
-            x, _ = k.create(text, voice=voice, speed=min(1.3, x.size / SR / (end - start) * 1.03), lang="en-us")
+            x = say(min(1.5, base * x.size / SR / (end - start) * 1.03))
         put(vo, start, x); report.append((start, start + x.size / SR, end))
     fx = np.zeros_like(vo)
     for t, f in SFX: put(fx, t, f())
